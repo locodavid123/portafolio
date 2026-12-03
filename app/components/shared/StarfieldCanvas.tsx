@@ -44,17 +44,17 @@ function createStars(width: number, height: number): Star[] {
     const depth = tier < 0.55 ? 0.3 : tier < 0.88 ? 0.65 : 1.0;
     const radius =
       depth === 0.3
-        ? 0.55 + Math.random() * 0.4
+        ? 0.9 + Math.random() * 0.55
         : depth === 0.65
-          ? 0.85 + Math.random() * 0.5
-          : 1.2 + Math.random() * 0.65;
+          ? 1.35 + Math.random() * 0.65
+          : 1.9 + Math.random() * 0.85;
 
     const baseAlpha =
       depth === 0.3
-        ? 0.16 + Math.random() * 0.18
+        ? 0.22 + Math.random() * 0.18
         : depth === 0.65
-          ? 0.28 + Math.random() * 0.22
-          : 0.45 + Math.random() * 0.28;
+          ? 0.35 + Math.random() * 0.23
+          : 0.52 + Math.random() * 0.3;
 
     const driftSpeed = 2.2 + depth * 4.2;
 
