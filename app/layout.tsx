@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { MotionProvider } from "./components/MotionPrimitives";
 import { BackgroundPattern } from "./components/shared/BackgroundPattern";
+import { BentoSpotlight } from "./components/shared/BentoSpotlight";
 import { profile } from "./data";
 
 const geistSans = Geist({
@@ -69,6 +70,7 @@ export default function RootLayout({
       >
         <MotionProvider>
           <BackgroundPattern />
+          <BentoSpotlight />
           <div className="relative flex min-h-screen flex-col">
             <Header />
             <div className="flex-1">{children}</div>
