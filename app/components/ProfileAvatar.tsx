@@ -17,7 +17,7 @@ export default function ProfileAvatar() {
             alt={`Foto de perfil de ${profile.name}`}
             fill
             sizes="144px"
-            className="object-cover transition-transform duration-300 ease-out hover:scale-105"
+            className="object-cover object-[50%_15%] transition-transform duration-300 ease-out hover:scale-105"
             priority
             onError={() => setHasError(true)}
           />

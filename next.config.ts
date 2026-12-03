@@ -7,10 +7,6 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
-      {
-        protocol: "https",
-        hostname: "scontent.fvvc3-1.fna.fbcdn.net",
-      },
     ],
   },
 };

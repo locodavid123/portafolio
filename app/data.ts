@@ -67,8 +67,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/juan-avila-a36006375/",
   github: "https://github.com/locodavid123",
   cvPath: "/Hoja de Vida.pdf",
-  avatarUrl:
-    "https://scontent.fvvc3-1.fna.fbcdn.net/v/t1.6435-9/99123250_10158361674883808_6736650525829234688_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHUd2qJQg2ApaaVCe5JEi8I0P_PEpqRo4fQ_88SmpGjh7lqsXq6FNk_-Vpuf40Wy1k&_nc_ohc=7l47WvFOK5EQ7kNvwGQp8TM&_nc_oc=Adm9Z1i6fwhZ-V_ttLQgYG7R-_byAKC89ZAZTKHv39lO6-oXc-0XQmPjPJ6KdxpDTBw&_nc_zt=23&_nc_ht=scontent.fvvc3-1.fna&_nc_gid=AccgGt7J7ftXWSi4gZ-XTg&oh=00_Afe_DCNsedxAsP-8bHge3iE6DZZhyRNlklgGb9v3vFTapA&oe=6925C090",
+  avatarUrl: "/profile.jpg",
 };
 
 export const navigationLinks: NavLink[] = [
