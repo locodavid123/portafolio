@@ -11,10 +11,17 @@ export interface SocialLink {
   kind: "linkedin" | "github" | "email";
 }
 
+export type ProjectCategory =
+  | "Full Stack"
+  | "Móvil & IA"
+  | "Backend & Datos"
+  | "Frontend";
+
 export interface ProjectItem {
   id: string;
+  repoName?: string;
   title: string;
-  category: "Full Stack" | "Frontend" | "Backend & Datos";
+  category: ProjectCategory;
   summary: string;
   description: string;
   highlights: string[];
@@ -24,6 +31,8 @@ export interface ProjectItem {
   demoUrl?: string;
   featured?: boolean;
   status: string;
+  updatedAt?: string;
+  stars?: number;
 }
 
 export interface ServiceItem {
@@ -39,7 +48,7 @@ export interface ServiceItem {
 }
 
 export interface SkillGroup {
-  id: "all" | "frontend" | "backend" | "database";
+  id: "frontend" | "backend" | "database" | "mobile";
   label: string;
   skills: { name: string; level: string }[];
 }
@@ -47,10 +56,11 @@ export interface SkillGroup {
 export const profile = {
   name: "Juan David Avila",
   shortName: "JDA",
+  githubUsername: "locodavid123",
   role: "Desarrollador de Software",
   tagline:
     "Convierto ideas complejas en productos digitales modulares, rápidos y centrados en el usuario.",
-  bio: "Desarrollador de software enfocado en arquitectura modular, validación robusta y experiencias web de alto impacto. Trabajo de punta a punta con React, Next.js, Node.js, Python y bases de datos SQL/NoSQL para transformar necesidades de negocio en software mantenible.",
+  bio: "Desarrollador de software enfocado en arquitectura modular, validación robusta y experiencias web y móviles de alto impacto. Trabajo con Next.js, React, TypeScript, Node.js, Java/Spring Boot, Flutter y bases de datos PostgreSQL, MySQL y Firebase.",
   location: "Colombia · Remoto",
   availability: "Disponible para proyectos y colaboraciones",
   email: "juannausan123@gmail.com",
@@ -64,7 +74,7 @@ export const profile = {
 export const navigationLinks: NavLink[] = [
   { href: "/", label: "Inicio", description: "Resumen y enfoque" },
   { href: "/#sobre-mi", label: "Sobre mí", description: "Perfil y stack" },
-  { href: "/portafolio", label: "Portafolio", description: "Proyectos realizados" },
+  { href: "/portafolio", label: "Portafolio", description: "Mis repositorios" },
   { href: "/servicios", label: "Servicios", description: "Soluciones a medida" },
   { href: "/contact", label: "Contacto", description: "Hablemos de tu idea" },
 ];
@@ -105,9 +115,10 @@ export const skillGroups: SkillGroup[] = [
     id: "backend",
     label: "Backend & APIs",
     skills: [
-      { name: "Node.js", level: "Servicios REST" },
-      { name: "Express", level: "Middlewares & Auth" },
-      { name: "Python", level: "Scripting & Automatización" },
+      { name: "Node.js", level: "Express & REST" },
+      { name: "Java / Spring Boot", level: "APIs empresariales" },
+      { name: "Prisma ORM", level: "Modelado y auth JWT" },
+      { name: "Python", level: "Scripting & Datos" },
     ],
   },
   {
@@ -116,122 +127,209 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "PostgreSQL", level: "Modelado relacional" },
       { name: "MySQL", level: "Consultas optimizadas" },
-      { name: "MongoDB", level: "Esquemas flexibles" },
+      { name: "Firestore / MongoDB", level: "NoSQL en tiempo real" },
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Móvil & DevOps",
+    skills: [
+      { name: "Flutter / Dart", level: "Apps multiplataforma" },
+      { name: "Firebase", level: "Auth & Reglas" },
+      { name: "Docker", level: "Contenedores y Compose" },
+      { name: "Gemini AI", level: "Visión y NLP" },
     ],
   },
 ];
 
 export const projects: ProjectItem[] = [
   {
-    id: "ecommerce-platform",
-    title: "Plataforma E-commerce",
+    id: "ecopost-pos",
+    repoName: "post",
+    title: "EcoPost Gastro POS",
     category: "Full Stack",
     summary:
-      "Tienda online completa con catálogo filtrable, carrito persistente y gestión de pedidos.",
+      "Plataforma web multi-negocio de punto de venta para restaurantes con roles, mesas, pedidos y reportes.",
     description:
-      "Aplicación web orientada a comercio electrónico con arquitectura modular, flujo de compra intuitivo, control de inventario y panel administrativo para productos y órdenes.",
+      "Sistema POS integral diseñado para restaurantes y negocios gastronómicos. Soporta múltiples empresas en una sola instalación con autenticación JWT en cookie HttpOnly, control de mesas, productos, ventas, reportes y módulo Jukebox integrado.",
     highlights: [
-      "Catálogo dinámico con búsqueda y filtros por categoría",
-      "Carrito de compras persistente y cálculo de totales",
-      "Panel de administración para gestión de productos",
+      "Autenticación con JWT HttpOnly y roles USER, ADMIN y SUPERADMIN",
+      "Arquitectura multi-negocio con aislamiento por empresa",
+      "Persistencia con PostgreSQL y Prisma 7 + generación de QR",
     ],
-    technologies: ["Next.js", "React", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    imageSrc: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=800",
-    repoUrl: "https://github.com/locodavid123/iniciodele-commerce.git",
+    technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "JWT"],
+    imageSrc: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800",
+    repoUrl: "https://github.com/locodavid123/post",
     featured: true,
-    status: "Repositorio activo",
+    status: "Full Stack · PostgreSQL",
+    updatedAt: "2026-09-03T04:51:01Z",
   },
   {
-    id: "analytics-dashboard",
-    title: "Dashboard de Analíticas",
-    category: "Frontend",
+    id: "tutorias-matching",
+    repoName: "testing-parcial",
+    title: "Tutorías entre Pares — Matching",
+    category: "Full Stack",
     summary:
-      "Panel interactivo para monitoreo de métricas en tiempo real, KPIs y reportes filtrables.",
+      "Sistema web que registra tutores y solicitudes, calcula un score ponderado y recomienda al mejor tutor.",
     description:
-      "Interfaz analítica pensada para equipos de producto y operación, con tarjetas KPI, visualización comparativa por rango de fechas y exportación estructurada de datos.",
+      "Monorepo con arquitectura de monolito modular y documentación arquitectónica (ADR). Evalúa compatibilidad entre estudiantes y tutores mediante criterios ponderados y entrega una justificación clara de la recomendación.",
     highlights: [
-      "Componentes de métricas reutilizables y responsivos",
-      "Filtros dinámicos por periodo y segmento",
-      "Arquitectura preparada para consumo de APIs REST",
+      "Monorepo con npm workspaces (React + Vite y Node.js + Express)",
+      "Motor de scoring ponderado con PostgreSQL 17",
+      "Entorno reproducible con Docker Compose y documentación ADR",
     ],
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
+    technologies: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Docker"],
+    imageSrc: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800",
+    repoUrl: "https://github.com/locodavid123/testing-parcial",
+    featured: true,
+    status: "Monorepo · Docker",
+    updatedAt: "2026-11-11T15:12:13Z",
+  },
+  {
+    id: "shih-tzu-ai-suite",
+    repoName: "beta",
+    title: "Shih Tzu Grooming & AI Suite",
+    category: "Móvil & IA",
+    summary:
+      "App móvil en Flutter con simulador de cortes y diagnóstico estético-veterinario usando Google Gemini 2.5 Flash.",
+    description:
+      "Aplicación móvil integral en Dart/Flutter especializada en el cuidado y estilismo de perros Shih Tzu. Integra visión artificial con Gemini 2.5 Flash para simular 5 estilos de corte oficiales y apoyar el cuidado diario.",
+    highlights: [
+      "Simulador de 5 estilos de corte impulsado por Gemini 2.5 Flash",
+      "Integración con Firebase y reglas de seguridad en Firestore",
+      "Compilación multiplataforma Android / iOS desde Flutter",
+    ],
+    technologies: ["Flutter", "Dart", "Firebase", "Firestore", "Gemini AI"],
+    imageSrc: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=800",
+    repoUrl: "https://github.com/locodavid123/beta",
+    featured: true,
+    status: "Móvil · IA",
+    updatedAt: "2026-11-07T05:28:44Z",
+  },
+  {
+    id: "tiendaya-api",
+    repoName: "tiendas-ya-parcial2",
+    title: "Tiendaya — API REST de Pedidos",
+    category: "Backend & Datos",
+    summary:
+      "API REST en Java 21 y Spring Boot para administrar productos, carrito, cálculo de totales e inventario.",
+    description:
+      "Servicio backend robusto para comercio electrónico que calcula subtotales y totales en el servidor, preserva el precio vigente al añadir productos al carrito y descuenta inventario de forma atómica al confirmar la compra.",
+    highlights: [
+      "Construida con Java 21 y Spring Boot 4",
+      "Cálculo de precios y control de stock desde el servidor",
+      "Colección de pruebas en Postman y despliegue con Docker Compose",
+    ],
+    technologies: ["Java", "Spring Boot", "REST API", "Docker", "Postman"],
+    imageSrc: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800",
+    repoUrl: "https://github.com/locodavid123/tiendas-ya-parcial2",
+    featured: true,
+    status: "Backend · Java 21",
+    updatedAt: "2026-10-20T02:41:18Z",
+  },
+  {
+    id: "sentiment-analysis",
+    repoName: "my-app",
+    title: "Plataforma de Análisis de Sentimiento",
+    category: "Full Stack",
+    summary:
+      "Aplicación web con NLP para clasificar comentarios de usuarios a escala mediante datasets estructurados.",
+    description:
+      "Solución orientada a procesar grandes volúmenes de reseñas y comentarios mediante procesamiento de lenguaje natural, reduciendo el tiempo y subjetividad del análisis manual con visualización clara en Next.js.",
+    highlights: [
+      "Clasificación automatizada de comentarios con enfoque NLP",
+      "Carga y análisis de datasets CSV de presentación",
+      "Desplegada en producción sobre Vercel",
+    ],
+    technologies: ["Next.js", "TypeScript", "NLP", "Tailwind CSS"],
     imageSrc: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800",
-    repoUrl: profile.github,
+    repoUrl: "https://github.com/locodavid123/my-app",
+    demoUrl: "https://my-app-y3zz.vercel.app",
     featured: true,
-    status: "Showcase UI",
+    status: "En producción · Vercel",
+    updatedAt: "2026-05-20T01:23:39Z",
   },
   {
-    id: "task-manager-pro",
-    title: "Task Manager Pro",
-    category: "Full Stack",
-    summary:
-      "Gestor colaborativo de tareas con tableros Kanban, prioridades y estados personalizables.",
-    description:
-      "Sistema de productividad diseñado para organizar flujos de trabajo de equipos ágiles con seguimiento de avance, filtros por responsable y persistencia en base de datos.",
-    highlights: [
-      "Vista Kanban organizada por estados de ejecución",
-      "Validación de formularios y estados optimistas",
-      "Diseño enfocado en velocidad de captura",
-    ],
-    technologies: ["Next.js", "TypeScript", "Node.js", "MongoDB"],
-    imageSrc: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=800",
-    repoUrl: profile.github,
-    featured: true,
-    status: "Proyecto conceptual",
-  },
-  {
-    id: "cms-editorial",
-    title: "Blog & Gestor de Contenidos",
-    category: "Backend & Datos",
-    summary:
-      "Plataforma de publicación con API de artículos, categorías y renderizado optimizado para SEO.",
-    description:
-      "Solución editorial construida para publicar artículos técnicos con rutas dinámicas, metadatos automáticos y panel de edición estructurado.",
-    highlights: [
-      "Rutas optimizadas para indexación y lectura",
-      "Modelado de categorías, etiquetas y borradores",
-      "API REST con validación de payloads",
-    ],
-    technologies: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    imageSrc: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=800",
-    repoUrl: profile.github,
-    status: "Arquitectura base",
-  },
-  {
-    id: "corporate-web",
-    title: "Sitio Web Corporativo",
+    id: "cyber-games-ahorcado",
+    repoName: "juego-ahorcado",
+    title: "Cyber Games: Ahorcado Retro",
     category: "Frontend",
     summary:
-      "Presencia digital moderna de alto rendimiento con animaciones sutiles y formulario integrado.",
+      "Juego clásico del Ahorcado reinventado con estética Synthwave de los 80s, pistas y estado desacoplado.",
     description:
-      "Sitio institucional diseñado con enfoque en velocidad de carga, jerarquía visual clara y conversión de visitantes hacia canales de contacto directo.",
+      "Aplicación interactiva desarrollada con Next.js, React y Tailwind CSS con estética retrofuturista neón, efectos CRT Scanline, sistema de pistas tecnológicas y arquitectura lista para contenedores con Docker y Nginx.",
     highlights: [
-      "Diseño responsivo adaptado a móvil y escritorio",
-      "Integración con endpoint de contacto y validación",
-      "Optimización de imágenes y tipografías",
+      "Custom Hook dedicado para desacoplar la lógica del juego",
+      "Sistema interactivo de pistas y estética Outrun/Synthwave",
+      "Configuración completa con Dockerfile, Compose y Nginx",
     ],
-    technologies: ["Next.js", "React", "Tailwind CSS"],
-    imageSrc: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800",
-    repoUrl: profile.github,
-    status: "Plantilla productiva",
+    technologies: ["Next.js", "React", "TypeScript", "PostgreSQL", "Docker"],
+    imageSrc: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800",
+    repoUrl: "https://github.com/locodavid123/juego-ahorcado",
+    demoUrl: "https://juego-ahorcado-nine.vercel.app",
+    featured: true,
+    status: "En producción · Vercel",
+    updatedAt: "2026-05-12T15:51:33Z",
   },
   {
-    id: "api-automation-suite",
-    title: "Suite Backend & Automatización",
+    id: "oliva-y-pimienta",
+    repoName: "proyecto-aplicativomovil-tienda",
+    title: "Oliva y Pimienta — App Restaurante",
+    category: "Móvil & IA",
+    summary:
+      "App móvil en Flutter con Material Design 3, Slivers, notificaciones locales y consumo de TheMealDB API.",
+    description:
+      "Aplicación móvil para restaurante con navegación fluida basada en CustomScrollView y SliverAppBar, pantallas de autenticación con validaciones, menú dinámico conectado a API externa y notificaciones multiplataforma.",
+    highlights: [
+      "Interfaz moderna con Material Design 3 y SliverAppBar",
+      "Consumo en vivo de categorías y recetas desde TheMealDB",
+      "Notificaciones locales para Android, iOS y Windows",
+    ],
+    technologies: ["Flutter", "Dart", "Material 3", "REST API"],
+    imageSrc: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800",
+    repoUrl: "https://github.com/locodavid123/proyecto-aplicativomovil-tienda",
+    status: "App Móvil · Flutter",
+    updatedAt: "2026-05-23T00:51:59Z",
+  },
+  {
+    id: "inicio-ecommerce",
+    repoName: "iniciodele-commerce",
+    title: "E-commerce & Persistencia SQL",
+    category: "Full Stack",
+    summary:
+      "Base de tienda online en Next.js conectada directamente a PostgreSQL mediante esquema SQL propio.",
+    description:
+      "Proyecto web enfocado en la integración directa entre Next.js y PostgreSQL (`pg`) con scripts de base de datos (`ecomerce.sql`) para catálogo y operaciones comerciales.",
+    highlights: [
+      "Esquema relacional definido en ecomerce.sql",
+      "Conexión directa a PostgreSQL desde Next.js",
+      "Estructura modular App Router",
+    ],
+    technologies: ["Next.js", "React", "JavaScript", "PostgreSQL"],
+    imageSrc: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=800",
+    repoUrl: "https://github.com/locodavid123/iniciodele-commerce",
+    status: "Web + PostgreSQL",
+    updatedAt: "2025-11-16T20:12:08Z",
+  },
+  {
+    id: "creacion-productos",
+    repoName: "creacion_productos",
+    title: "Products API & CRUD PostgreSQL",
     category: "Backend & Datos",
     summary:
-      "Servicios RESTful y scripts en Python para integración de datos, colas y reportes automáticos.",
+      "API y módulo de creación y gestión de productos respaldado por PostgreSQL y scripts SQL.",
     description:
-      "Conjunto de microservicios y herramientas CLI orientadas a conectar bases de datos SQL/NoSQL, automatizar procesos repetitivos y exponer endpoints seguros.",
+      "Aplicación enfocada en operaciones CRUD de inventario y catálogo de productos con endpoints en Next.js y modelado SQL en `creacion_productos.sql`.",
     highlights: [
-      "Endpoints REST documentados y validados",
-      "Consultas eficientes sobre MySQL y PostgreSQL",
-      "Scripts en Python para procesamiento por lotes",
+      "Endpoints API para alta y consulta de productos",
+      "Integración con PostgreSQL mediante pg y dotenv",
+      "Esquema SQL reproducible incluido en el repositorio",
     ],
-    technologies: ["Node.js", "Python", "MySQL", "PostgreSQL"],
+    technologies: ["Next.js", "JavaScript", "PostgreSQL", "REST API"],
     imageSrc: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800",
-    repoUrl: profile.github,
-    status: "Backend core",
+    repoUrl: "https://github.com/locodavid123/creacion_productos",
+    status: "API + SQL",
+    updatedAt: "2025-10-22T23:49:54Z",
   },
 ];
 
@@ -258,15 +356,15 @@ export const services: ServiceItem[] = [
     title: "Desarrollo de APIs RESTful",
     category: "Integraciones",
     summary:
-      "Diseño e implementación de APIs seguras para conectar aplicaciones web, móviles y servicios externos.",
+      "Diseño e implementación de APIs seguras en Node.js o Java Spring Boot para conectar web y móvil.",
     description:
       "Creo endpoints bien estructurados con validación estricta de datos, manejo consistente de errores y autenticación.",
     deliverables: [
       "Contratos de API claros y predecibles",
       "Validación de entradas y manejo de errores",
-      "Integración con pasarelas y servicios terceros",
+      "Documentación con Postman y Docker",
     ],
-    technologies: ["Node.js", "Express", "Next.js API", "REST"],
+    technologies: ["Node.js", "Express", "Java", "Spring Boot"],
     imageSrc: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=800",
     icon: "api",
   },
@@ -279,45 +377,45 @@ export const services: ServiceItem[] = [
     description:
       "Diseño esquemas sólidos pensados para integridad referencial, rendimiento en consultas y crecimiento ordenado de los datos.",
     deliverables: [
-      "Modelado entidad-relación o documental",
+      "Modelado entidad-relación con Prisma o SQL",
       "Índices y optimización de consultas",
-      "Estrategia de migraciones y respaldos",
+      "Reglas y seguridad en Firestore / MongoDB",
     ],
-    technologies: ["PostgreSQL", "MySQL", "MongoDB"],
+    technologies: ["PostgreSQL", "MySQL", "Prisma", "Firestore"],
     imageSrc: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800",
     icon: "database",
   },
   {
     id: "ui-layout",
-    title: "Maquetación y Sistemas UI",
-    category: "Diseño Técnico",
+    title: "Maquetación y Apps Móviles",
+    category: "Web & Flutter",
     summary:
-      "Transformación de prototipos en interfaces limpias con HTML5 semántico y Tailwind CSS.",
+      "Interfaces web con Tailwind CSS y aplicaciones móviles multiplataforma en Flutter.",
     description:
-      "Implemento sistemas de componentes coherentes con especial cuidado en jerarquía visual, espaciado y microinteracciones.",
+      "Implemento experiencias visuales cuidadas tanto en navegador como en dispositivos Android e iOS con Material Design 3.",
     deliverables: [
       "Librería de componentes reutilizables",
       "Estados interactivos y feedback visual",
-      "Consistencia móvil y escritorio",
+      "Apps multiplataforma con Flutter y Firebase",
     ],
-    technologies: ["HTML5", "CSS3", "Tailwind CSS"],
+    technologies: ["Tailwind CSS", "Flutter", "Dart", "Material 3"],
     imageSrc: "https://images.unsplash.com/photo-1621839673705-6617adf9e890?q=80&w=800",
     icon: "layout",
   },
   {
     id: "backend-scripting",
-    title: "Backend y Automatización",
+    title: "Backend, IA y Automatización",
     category: "Lógica de Servidor",
     summary:
-      "Automatización de procesos, flujos de datos y lógica de negocio en Node.js y Python.",
+      "Automatización de procesos, análisis de datos e integración con modelos de IA como Gemini.",
     description:
-      "Desarrollo scripts, tareas programadas y servicios backend para reducir trabajo manual y dar confiabilidad a la operación.",
+      "Desarrollo servicios backend, contenedores Docker y flujos inteligentes para automatizar tareas y potenciar productos digitales.",
     deliverables: [
-      "Scripts de automatización y ETL",
-      "Procesamiento asíncrono y reportes",
-      "Código limpio y documentado",
+      "Integración con APIs de IA (Gemini / NLP)",
+      "Contenerización con Docker Compose",
+      "Código limpio, probado y documentado",
     ],
-    technologies: ["Python", "Node.js", "JavaScript ES6+"],
+    technologies: ["Python", "Node.js", "Docker", "Gemini AI"],
     imageSrc: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800",
     icon: "backend",
   },

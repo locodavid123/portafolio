@@ -4,15 +4,18 @@ import { useState, type FormEvent } from "react";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const INITIAL_VALUES = {
-  name: "",
-  email: "",
-  subject: "",
-  message: "",
-};
+interface ContactFormProps {
+  initialSubject?: string;
+}
 
-export default function ContactForm() {
-  const [values, setValues] = useState(INITIAL_VALUES);
+export default function ContactForm({ initialSubject = "" }: ContactFormProps) {
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    subject: initialSubject,
+    message: "",
+    website: "",
+  });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -40,7 +43,7 @@ export default function ContactForm() {
     return errors;
   }
 
-  function handleChange(field: keyof typeof INITIAL_VALUES, value: string) {
+  function handleChange(field: keyof typeof values, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (fieldErrors[field]) {
       setFieldErrors((prev) => {
@@ -86,7 +89,13 @@ export default function ContactForm() {
 
       setStatus("success");
       setFeedback(data.message || "¡Mensaje enviado con éxito!");
-      setValues(INITIAL_VALUES);
+      setValues({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        website: "",
+      });
     } catch {
       setStatus("error");
       setFeedback("Error de red al enviar el mensaje. Intenta nuevamente.");
@@ -94,13 +103,27 @@ export default function ContactForm() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-slate-800 bg-slate-950/75 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition-all focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20";
+    "w-full rounded-2xl border border-slate-800 bg-[#050816]/75 px-4 py-3 text-sm text-slate-100 placeholder-slate-500 outline-none transition-all duration-200 focus:border-blue-400/60 focus:bg-[#050816]/95 focus:ring-2 focus:ring-blue-500/20";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      {/* Honeypot anti-spam oculto para usuarios reales */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="website">Sitio web</label>
+        <input
+          type="text"
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.website}
+          onChange={(e) => handleChange("website", e.target.value)}
+        />
+      </div>
+
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-2 block text-xs font-semibold tracking-wide text-slate-300 uppercase">
+          <label htmlFor="name" className="mb-2 block font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
             Nombre
           </label>
           <input
@@ -120,7 +143,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-2 block text-xs font-semibold tracking-wide text-slate-300 uppercase">
+          <label htmlFor="email" className="mb-2 block font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
             Correo Electrónico
           </label>
           <input
@@ -141,7 +164,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="subject" className="mb-2 block text-xs font-semibold tracking-wide text-slate-300 uppercase">
+        <label htmlFor="subject" className="mb-2 block font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
           Asunto
         </label>
         <input
@@ -161,7 +184,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-2 block text-xs font-semibold tracking-wide text-slate-300 uppercase">
+        <label htmlFor="message" className="mb-2 block font-mono text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
           Mensaje
         </label>
         <textarea
@@ -183,10 +206,10 @@ export default function ContactForm() {
       {feedback && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm ${
+          className={`rounded-2xl border px-4 py-3 text-sm ${
             status === "success"
-              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-              : "border-rose-500/40 bg-rose-500/10 text-rose-300"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+              : "border-rose-500/30 bg-rose-500/10 text-rose-300"
           }`}
         >
           {feedback}
@@ -196,7 +219,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-premium-gradient w-full rounded-full px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "submitting" ? "Enviando..." : "Enviar Mensaje"}
       </button>

@@ -5,9 +5,44 @@ interface ContactPayload {
   email?: unknown;
   subject?: unknown;
   message?: unknown;
+  website?: unknown;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+
+const ipBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    return forwarded.split(",")[0]?.trim() || "unknown";
+  }
+  return request.headers.get("x-real-ip") || "unknown";
+}
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  for (const [key, entry] of ipBuckets) {
+    if (entry.resetAt <= now) {
+      ipBuckets.delete(key);
+    }
+  }
+
+  const existing = ipBuckets.get(ip);
+  if (!existing || existing.resetAt <= now) {
+    ipBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+
+  if (existing.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return true;
+  }
+
+  existing.count += 1;
+  return false;
+}
 
 function escapeHtml(text: string): string {
   return text
@@ -50,6 +85,25 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "Solicitud inválida. Se esperaba JSON." },
       { status: 400 }
+    );
+  }
+
+  // Honeypot anti-spam: si un bot llena el campo oculto, simular éxito silencioso.
+  if (typeof body.website === "string" && body.website.trim().length > 0) {
+    return NextResponse.json(
+      { ok: true, message: "¡Mensaje enviado con éxito! Te responderé pronto." },
+      { status: 200 }
+    );
+  }
+
+  const clientIp = getClientIp(request);
+  if (isRateLimited(clientIp)) {
+    return NextResponse.json(
+      {
+        error:
+          "Has enviado demasiados mensajes en poco tiempo. Intenta nuevamente en unos minutos.",
+      },
+      { status: 429 }
     );
   }
 

@@ -12,25 +12,28 @@ export default function Header() {
   const mainLinks = navigationLinks.filter((item) => item.href !== "/contact");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-xl">
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#050816]/75 backdrop-blur-2xl">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
           className="group flex items-center gap-3 focus:outline-none"
           onClick={() => setIsOpen(false)}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-linear-to-br from-cyan-500/20 to-blue-600/20 font-mono text-sm font-bold text-cyan-300 shadow-inner transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-400/25 bg-[#0B1120] font-mono text-xs font-semibold tracking-wider text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 group-hover:border-cyan-400/45 group-hover:shadow-[0_0_20px_-6px_rgba(6,182,212,0.5)]">
             {profile.shortName}
           </span>
           <div className="leading-tight">
-            <span className="block text-sm font-bold tracking-wide text-slate-100 sm:text-base">
-              {profile.name.toUpperCase()}
+            <span className="block text-sm font-semibold tracking-tight text-slate-100">
+              {profile.name}
             </span>
             <span className="block text-xs text-slate-400">{profile.role}</span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-slate-800/90 bg-slate-900/70 p-1.5 md:flex">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden items-center gap-1 rounded-full border border-slate-800/80 bg-[#0B1120]/75 p-1 md:flex"
+        >
           {mainLinks.map((link) => {
             const isActive =
               link.href === "/"
@@ -41,10 +44,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-tight transition-all duration-200 ${
                   isActive
-                    ? "bg-linear-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 ring-1 ring-cyan-400/30"
-                    : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+                    ? "bg-linear-to-r from-blue-500/20 via-cyan-500/15 to-violet-500/20 text-white ring-1 ring-blue-400/30"
+                    : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
                 }`}
               >
                 {link.label}
@@ -53,14 +56,14 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center md:flex">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition-all hover:brightness-110"
+            className="btn-premium-gradient group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
           >
             <span>Hablemos</span>
             <svg
-              className="h-4 w-4"
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               viewBox="0 0 20 20"
               fill="currentColor"
               aria-hidden="true"
@@ -79,10 +82,10 @@ export default function Header() {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-slate-200 transition-colors hover:border-slate-700 hover:text-white md:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-[#0B1120] text-slate-300 transition-colors duration-200 hover:border-blue-400/40 hover:text-white md:hidden"
         >
           <svg
-            className="h-5 w-5"
+            className="h-4.5 w-4.5"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -92,15 +95,15 @@ export default function Header() {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
+                strokeWidth={1.8}
                 d="M6 18L18 6M6 6l12 12"
               />
             ) : (
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16m-7 6h7"
+                strokeWidth={1.8}
+                d="M4 7h16M4 12h16M10 17h10"
               />
             )}
           </svg>
@@ -108,8 +111,8 @@ export default function Header() {
       </div>
 
       {isOpen && (
-        <div className="border-t border-slate-800/80 bg-slate-950/95 backdrop-blur-xl md:hidden">
-          <nav className="container mx-auto flex flex-col gap-2 px-4 py-4">
+        <div className="border-t border-slate-800/80 bg-[#050816]/95 backdrop-blur-2xl md:hidden">
+          <nav className="mx-auto flex max-w-6xl flex-col gap-1.5 px-5 py-5">
             {navigationLinks.map((link) => {
               const isContact = link.href === "/contact";
               return (
@@ -119,8 +122,8 @@ export default function Header() {
                   onClick={() => setIsOpen(false)}
                   className={
                     isContact
-                      ? "mt-2 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 px-4 py-3 text-center text-sm font-semibold text-slate-950"
-                      : "flex items-center justify-between rounded-xl border border-transparent px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-800 hover:bg-slate-900/80"
+                      ? "btn-premium-gradient mt-3 rounded-full px-4 py-3 text-center text-sm font-semibold"
+                      : "flex items-center justify-between rounded-2xl border border-transparent px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-slate-800 hover:bg-[#0B1120]"
                   }
                 >
                   <span>{link.label}</span>
